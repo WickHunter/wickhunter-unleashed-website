@@ -18,10 +18,12 @@ document.querySelector('.bot-tabs').addEventListener('keydown', event => { const
 const hostedRadio = document.querySelector('input[name="hosting"][value="managed"]');
 const softwareRadio = document.querySelector('input[name="hosting"][value="self"]');
 const cardHosting = [...document.querySelectorAll('[data-hosting-select]')];
-function syncHostingAvailability(){const ready=cardHosting.length===3&&cardHosting.every(input=>!input.disabled);hostedRadio.disabled=!ready;if(!ready&&hostedRadio.checked){softwareRadio.checked=true;cardHosting.forEach(input=>{input.checked=false;input.dispatchEvent(new Event('change',{bubbles:true}));});}}
+let hostingChosenByVisitor=false;
+// 2026-11-29: managed hosting is the default once the Hub confirms it is available; a visitor's own choice always wins.
+function syncHostingAvailability(){const ready=cardHosting.length===3&&cardHosting.every(input=>!input.disabled);hostedRadio.disabled=!ready;if(ready&&!hostingChosenByVisitor&&!hostedRadio.checked){hostedRadio.checked=true;cardHosting.forEach(input=>{input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));});}if(!ready&&hostedRadio.checked){softwareRadio.checked=true;cardHosting.forEach(input=>{input.checked=false;input.dispatchEvent(new Event('change',{bubbles:true}));});}}
 const hostingObserver=new MutationObserver(syncHostingAvailability);
 cardHosting.forEach(input=>hostingObserver.observe(input,{attributes:true,attributeFilter:['disabled']}));
-document.querySelectorAll('input[name="hosting"]').forEach(radio=>radio.addEventListener('change',()=>{const selected=hostedRadio.checked&&!hostedRadio.disabled;cardHosting.forEach(input=>{input.checked=selected;input.dispatchEvent(new Event('change',{bubbles:true}));});}));
+document.querySelectorAll('input[name="hosting"]').forEach(radio=>radio.addEventListener('change',event=>{if(event.isTrusted)hostingChosenByVisitor=true;const selected=hostedRadio.checked&&!hostedRadio.disabled;cardHosting.forEach(input=>{input.checked=selected;input.dispatchEvent(new Event('change',{bubbles:true}));});}));
 syncHostingAvailability();
 const imageDialog=document.querySelector('#image-dialog');
 document.querySelectorAll('[data-image]').forEach(button=>button.addEventListener('click',()=> {document.querySelector('#enlarged-image').src=button.dataset.image;document.querySelector('#enlarged-image').alt=button.dataset.caption;document.querySelector('#image-caption').textContent=button.dataset.caption;imageDialog.showModal();}));
