@@ -1,182 +1,182 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://wickhunterunleashed.com/</loc>
+    <loc>https://www.wickhunterunleashed.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/unleashed/</loc>
+    <loc>https://www.wickhunterunleashed.com/unleashed/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/terms/</loc>
+    <loc>https://www.wickhunterunleashed.com/terms/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/privacy/</loc>
+    <loc>https://www.wickhunterunleashed.com/privacy/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/refunds/</loc>
+    <loc>https://www.wickhunterunleashed.com/refunds/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/liquidation-bot/</loc>
+    <loc>https://www.wickhunterunleashed.com/liquidation-bot/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/bybit-trading-bot/</loc>
+    <loc>https://www.wickhunterunleashed.com/bybit-trading-bot/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/tradingview-webhook-bot/</loc>
+    <loc>https://www.wickhunterunleashed.com/tradingview-webhook-bot/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/crypto-dca-bot/</loc>
+    <loc>https://www.wickhunterunleashed.com/crypto-dca-bot/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/3commas-alternative/</loc>
+    <loc>https://www.wickhunterunleashed.com/3commas-alternative/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/tutorials/</loc>
+    <loc>https://www.wickhunterunleashed.com/tutorials/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/quickstart/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/quickstart/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/connect-exchange/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/connect-exchange/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/hedge-mode/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/hedge-mode/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/plans-pricing/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/plans-pricing/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/moving-from-wickhunter-io/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/moving-from-wickhunter-io/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/videos/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/videos/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/liq-scalper/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/liq-scalper/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/optimized-liq/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/optimized-liq/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/tv-signal/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/tv-signal/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/manual-bot/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/manual-bot/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/hedge-bot/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/hedge-bot/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/hedge-stops/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/hedge-stops/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/dashboard/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/dashboard/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/deals/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/deals/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/activity/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/activity/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/pnl/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/pnl/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/updates/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/updates/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/core-concepts/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/core-concepts/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/risk-management/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/risk-management/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/troubleshooting/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/troubleshooting/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/faq/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/faq/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/glossary/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/glossary/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/docs/contact-support/</loc>
+    <loc>https://www.wickhunterunleashed.com/docs/contact-support/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/partners/</loc>
+    <loc>https://www.wickhunterunleashed.com/partners/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

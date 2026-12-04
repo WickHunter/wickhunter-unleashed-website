@@ -25,8 +25,8 @@ test('each SEO landing page is published with a unique title, description and ca
     const description = d.querySelector('meta[name="description"]')?.getAttribute('content')?.trim();
     assert.ok(title, `${slug} title`);
     assert.ok(description && description.length >= 50, `${slug} description`);
-    assert.equal(d.querySelector('link[rel="canonical"]')?.getAttribute('href'), `https://wickhunterunleashed.com/${slug}/`);
-    assert.equal(d.querySelector('meta[property="og:url"]')?.getAttribute('content'), `https://wickhunterunleashed.com/${slug}/`);
+    assert.equal(d.querySelector('link[rel="canonical"]')?.getAttribute('href'), `https://www.wickhunterunleashed.com/${slug}/`);
+    assert.equal(d.querySelector('meta[property="og:url"]')?.getAttribute('content'), `https://www.wickhunterunleashed.com/${slug}/`);
     assert.equal(d.querySelectorAll('h1').length, 1, `${slug} has one h1`);
     assert.ok(d.querySelectorAll('main h2').length >= 4, `${slug} has an H2 structure`);
     assert.ok(d.querySelectorAll('.faq-item .faq-q').length >= 3, `${slug} has an FAQ`);
@@ -56,7 +56,7 @@ test('landing pages are linked from the footers, cross-linked, and listed in the
     for (const slug of slugs) assert.ok(footerLinks.has(`/${slug}/`), `${page} footer links /${slug}/`);
   }
   for (const slug of slugs) {
-    assert.ok(sitemap.includes(`<loc>https://wickhunterunleashed.com/${slug}/</loc>`), `sitemap lists ${slug}`);
+    assert.ok(sitemap.includes(`<loc>https://www.wickhunterunleashed.com/${slug}/</loc>`), `sitemap lists ${slug}`);
     const d = doc(`${slug}/index.html`);
     const mainLinks = [...d.querySelectorAll('main a[href]')].map((a) => a.getAttribute('href'));
     assert.ok(mainLinks.some((h) => h.startsWith('/docs/')), `${slug} links to /docs/`);
