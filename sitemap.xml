@@ -181,8 +181,18 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://wickhunterunleashed.com/from-wickhunter-io/</loc>
+    <loc>https://www.wickhunterunleashed.com/from-wickhunter-io/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.wickhunterunleashed.com/lt/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wickhunterunleashed.com/lt/partners/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
