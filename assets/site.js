@@ -35,6 +35,9 @@
     });
   });
 
+  // /lt/ pages render Lithuanian copy (machine-assisted 2026-12-04, pending
+  // native review); every English string below is unchanged.
+  var lt = document.documentElement.lang === 'lt';
   var hostingCheckboxes = Array.from(document.querySelectorAll('[data-hosting-select]'));
   var hostingMonthlyCents = 0;
   var combinedHostingEnabled = false;
@@ -106,6 +109,14 @@
     if (terms) {
       terms.hidden = !launchActive() || !launchPlans[plan];
       if (!terms.hidden) {
+        if (lt) {
+          if (plan === 'lifetime') terms.textContent = 'Vienkartinis mokėjimas už programinę įrangą šiandien. Prieiga prie programinės įrangos visam laikui.';
+          else terms.textContent = selected
+            ? 'VPS planai apmokestinami iš karto dėl VPS tiekėjo mokesčių. Programinės įrangos nuolaidos taikomos tik programinei įrangai.'
+            : launchFreeCardPeriod()
+            ? 'Reikalinga kortelė. Šiandien $0; pirmasis ' + (plan === 'monthly' ? 'mėnesinis' : 'metinis') + ' mokestis – 2026 m. spalio 15 d. 00:00 ET. Kainą patvirtinkite apmokėjimo metu.'
+            : 'Pirmasis ' + (plan === 'monthly' ? 'mėnesinis' : 'metinis') + ' mokestis – šiandien. Kainą patvirtinkite apmokėjimo metu.';
+        } else
         if (plan === 'lifetime') terms.textContent = 'One-time software payment today. Lifetime software access.';
         else terms.textContent = selected
           ? 'VPS plans bill immediately due to VPS provider fees. Software discounts apply only to software.'
@@ -117,20 +128,49 @@
     var cryptoLink = card.querySelector('[data-crypto-buy]');
     if (cryptoLink) {
       cryptoLink.hidden = !(cryptoPlans[plan] && !selected);
-      if (!cryptoLink.hidden) cryptoLink.textContent = 'Pay $' + money(softwareCents) + ' with crypto';
+      if (!cryptoLink.hidden) cryptoLink.textContent = lt ? 'Mokėti $' + money(softwareCents) + ' kriptovaliuta' : 'Pay $' + money(softwareCents) + ' with crypto';
       var cryptoTerms = card.querySelector('[data-crypto-terms]');
       if (cryptoTerms) {
         cryptoTerms.hidden = cryptoLink.hidden;
-        if (!cryptoTerms.hidden) cryptoTerms.textContent = plan === 'yearly'
+        if (!cryptoTerms.hidden) cryptoTerms.textContent = lt ? (plan === 'yearly'
+          ? (Date.now() < (launchOffer && launchOffer.firstPaymentAtMs) && launchActive()
+            ? 'Kriptovaliuta mokama dabar už prieigą iki 2027 m. spalio 15 d. Automatinio atnaujinimo nėra.'
+            : 'Kriptovaliuta mokama dabar už vienerių metų prieigą. Automatinio atnaujinimo nėra.')
+          : 'Kriptovaliuta mokama dabar už prieigą prie programinės įrangos visam laikui. Automatinio atnaujinimo nėra.')
+          : plan === 'yearly'
           ? (Date.now() < (launchOffer && launchOffer.firstPaymentAtMs) && launchActive()
             ? 'Crypto is paid now for access through Oct 15, 2027. No automatic renewal.'
             : 'Crypto is paid now for one year of access. No automatic renewal.')
           : 'Crypto is paid now for Lifetime software access. No automatic renewal.';
       }
     }
+    if (lt) {
+      if (plan === 'monthly') caption.textContent = selected ? 'programinė įranga + VPS · vienas mėnesinis atnaujinimas' : 'programinė įranga · atnaujinama kas mėnesį';
+      if (plan === 'yearly') caption.textContent = selected ? 'programinė įranga + VPS · vienas metinis atnaujinimas' : 'programinė įranga · atnaujinama kas metus';
+      if (plan === 'lifetime') caption.textContent = selected ? 'programinė įranga vieną kartą · VPS mokama kas mėnesį' : 'programinė įranga · vienas mokėjimas';
+    } else {
     if (plan === 'monthly') caption.textContent = selected ? 'software + VPS · one monthly renewal' : 'software · renews monthly';
     if (plan === 'yearly') caption.textContent = selected ? 'software + VPS · one annual renewal' : 'software · renews annually';
     if (plan === 'lifetime') caption.textContent = selected ? 'software once · VPS billed monthly' : 'software · one payment';
+    }
+    if (lt && status && link.dataset.pending !== 'true') {
+      if (!hostingCheckoutEnabled) status.textContent = checkoutMode === 'test'
+        ? 'VPS apmokėjimas neprieinamas bandomajame režime.'
+        : checkoutMode === 'unavailable'
+          ? 'Nepavyko patvirtinti VPS apmokėjimo prieinamumo.'
+          : hostingOptionsState === 'pending' || checkoutMode === 'unknown'
+            ? 'Tikrinamas VPS apmokėjimo prieinamumas…'
+            : 'VPS apmokėjimas dar neprieinamas.';
+      else if (hostingMonthlyCents > 0 && plan === 'monthly') status.textContent = selected
+        ? 'VPS planai apmokestinami iš karto dėl VPS tiekėjo mokesčių. Vienas apmokėjimas: šiandien mokate $' + money(total) + ', vėliau – kas mėnesį. Pasiūlymai taikomi tik programinei įrangai.'
+        : 'Pridėkite hostingą už $' + money(hostingMonthlyCents) + ' per mėnesį.';
+      else if (hostingMonthlyCents > 0 && plan === 'yearly') status.textContent = selected
+        ? 'VPS planai apmokestinami iš karto dėl VPS tiekėjo mokesčių. Vienas apmokėjimas: šiandien mokate $' + money(total) + ', vėliau – kas metus. Pasiūlymai taikomi tik programinei įrangai.'
+        : 'Pridėkite hostingą už $' + money(hostingMonthlyCents * 12) + ' per metus.';
+      if (hostingCheckoutEnabled && hostingMonthlyCents > 0 && plan === 'lifetime') status.textContent = selected
+        ? 'VPS planai apmokestinami iš karto dėl VPS tiekėjo mokesčių. Šiandien $' + money(softwareCents) + ' už programinę įrangą (vieną kartą) + $' + money(hostingMonthlyCents) + ' už VPS, vėliau – kas mėnesį.'
+        : '$' + money(softwareCents) + ' – vienkartinis mokėjimas už programinę įrangą.';
+    } else
     if (status && link.dataset.pending !== 'true') {
       if (!hostingCheckoutEnabled) status.textContent = checkoutMode === 'test'
         ? 'VPS checkout is unavailable in test mode.'
@@ -149,6 +189,8 @@
         ? 'VPS plans bill immediately due to VPS provider fees. $' + money(softwareCents) + ' software once + $' + money(hostingMonthlyCents) + ' VPS today, then monthly.'
         : '$' + money(softwareCents) + ' one-time software payment.';
     }
+    if (lt) link.textContent = 'Pirkti ' + (plan === 'monthly' ? 'mėnesinį' : plan === 'yearly' ? 'metinį' : 'visam laikui') + (selected ? ' + VPS' : '');
+    else
     link.textContent = selected ? 'Buy ' + (plan === 'monthly' ? 'Monthly' : plan === 'yearly' ? 'Yearly' : 'Lifetime') + ' + VPS'
       : 'Buy ' + plan.charAt(0).toUpperCase() + plan.slice(1);
     var standardHostingCopy = card.querySelector('[data-hosting-standard-copy]');
@@ -161,6 +203,10 @@
     var routeReady = checkoutMode === 'live' && (!selected || hostingCheckoutEnabled);
     link.setAttribute('aria-disabled', String(!routeReady));
     link.classList.toggle('disabled', !routeReady);
+    if (lt && !routeReady && checkoutMode !== 'live' && status && link.dataset.pending !== 'true') status.textContent = checkoutMode === 'test'
+      ? 'Apmokėjimas neprieinamas, kol atsiskaitymai veikia bandomajame režime.'
+      : checkoutMode === 'unknown' ? 'Tikrinamas apmokėjimo prieinamumas…' : 'Nepavyko patvirtinti apmokėjimo prieinamumo. Bandykite vėliau.';
+    else
     if (!routeReady && checkoutMode !== 'live' && status && link.dataset.pending !== 'true') status.textContent = checkoutMode === 'test'
       ? 'Checkout is unavailable while billing is in test mode.'
       : checkoutMode === 'unknown' ? 'Checking checkout availability…' : 'Checkout availability could not be confirmed. Try again later.';
@@ -190,6 +236,13 @@
     });
     renderPlanCards();
     var message = hostingAvailabilityMessage;
+    if (!message && lt) {
+      if (hostingCheckoutEnabled) message = 'Prieinama · VPS planai apmokestinami iš karto dėl VPS tiekėjo mokesčių.';
+      else if (checkoutMode === 'test') message = 'Bendras hostingo apmokėjimas neprieinamas, kol atsiskaitymai veikia bandomajame režime.';
+      else if (checkoutMode === 'unavailable') message = 'Nepavyko patvirtinti apmokėjimo prieinamumo. Bandykite vėliau.';
+      else if (hostingOptionsState === 'pending' || checkoutMode === 'unknown') message = 'Tikrinamas bendro VPS apmokėjimo prieinamumas…';
+      else message = 'Bendras programinės įrangos + VPS apmokėjimas dar neprieinamas.';
+    }
     if (!message) {
       if (hostingCheckoutEnabled) message = 'Available · VPS plans bill immediately due to VPS provider fees.';
       else if (checkoutMode === 'test') message = 'Combined hosting checkout is unavailable while billing is in test mode.';
@@ -267,11 +320,11 @@
     var hosting = hostingCheckoutEnabled && !!(checkbox && !checkbox.disabled && checkbox.checked);
     var attemptId;
     try { attemptId = launchCheckoutAttemptId(plan, payment, incomingReferral, hosting); }
-    catch (_) { if (status) status.textContent = 'Checkout could not be started in this browser. Refresh and try again.'; return; }
+    catch (_) { if (status) status.textContent = lt ? 'Šioje naršyklėje nepavyko pradėti apmokėjimo. Atnaujinkite puslapį ir bandykite dar kartą.' : 'Checkout could not be started in this browser. Refresh and try again.'; return; }
     link.dataset.pending = 'true';
     link.setAttribute('aria-disabled', 'true');
     link.classList.add('disabled');
-    if (status) status.textContent = 'Opening secure checkout…';
+    if (status) status.textContent = lt ? 'Atidaromas saugus apmokėjimo puslapis…' : 'Opening secure checkout…';
     var retryAfterSeconds = 0;
     var safeFailureMessage = '';
     var submittedAttemptId = attemptId;
@@ -308,16 +361,16 @@
       }
       if (!result.ok && hosting && result.status === 503 && result.data && result.data.code === 'HOSTED_CHECKOUT_CAPACITY') {
         var waitMinutes = Math.ceil(boundedCheckoutRetrySeconds(result) / 60);
-        safeFailureMessage = 'VPS checkout is temporarily at capacity. Please try again in about ' + waitMinutes + (waitMinutes === 1 ? ' minute.' : ' minutes.');
+        safeFailureMessage = lt ? 'VPS apmokėjimas laikinai pasiekė pajėgumų ribą. Bandykite dar kartą maždaug po ' + waitMinutes + ' min.' : 'VPS checkout is temporarily at capacity. Please try again in about ' + waitMinutes + (waitMinutes === 1 ? ' minute.' : ' minutes.');
         throw new Error('Hosted checkout capacity');
       }
       if (!result.ok && hosting && result.status === 410 && result.data && result.data.code === 'HOSTED_CHECKOUT_EXPIRED') {
         clearLaunchCheckoutAttempt(plan, payment, submittedReferral, hosting, submittedAttemptId);
-        safeFailureMessage = 'Checkout expired. Click Buy to start a new checkout.';
+        safeFailureMessage = lt ? 'Apmokėjimo sesija baigėsi. Spustelėkite „Pirkti“, kad pradėtumėte naują apmokėjimą.' : 'Checkout expired. Click Buy to start a new checkout.';
         throw new Error('Hosted checkout expired');
       }
       if (!result.ok && hosting && result.status === 409 && result.data && result.data.code === 'HOSTED_CHECKOUT_EXPIRY_PENDING') {
-        safeFailureMessage = 'Checkout expiry is still being confirmed. Please wait before clicking Buy again.';
+        safeFailureMessage = lt ? 'Apmokėjimo sesijos pabaiga dar tikrinama. Palaukite prieš vėl spausdami „Pirkti“.' : 'Checkout expiry is still being confirmed. Please wait before clicking Buy again.';
         throw new Error('Hosted checkout expiry is still pending');
       }
       var checkoutUrl = result.ok && result.data && result.data.ok === true ? safeStripeCheckoutUrl(result.data.url) : null;
@@ -327,7 +380,9 @@
       delete link.dataset.pending;
       link.setAttribute('aria-disabled', 'false');
       link.classList.remove('disabled');
-      if (status) status.textContent = safeFailureMessage || (retryAfterSeconds
+      if (status) status.textContent = safeFailureMessage || (lt ? (retryAfterSeconds
+        ? 'Per daug bandymų apmokėti. Prieš bandydami dar kartą, palaukite ' + Math.ceil(retryAfterSeconds / 60) + ' min. Mokėjimas nebuvo pateiktas.'
+        : 'Nepavyko atidaryti apmokėjimo. Bandykite dar kartą – bus tęsiamas tas pats apmokėjimo bandymas.') : retryAfterSeconds
         ? 'Too many checkout attempts. Please wait ' + Math.ceil(retryAfterSeconds / 60) + ' minutes before trying again. No payment was submitted.'
         : 'Checkout could not be opened. Try again with the same checkout attempt.');
     }
@@ -414,7 +469,7 @@
       .then(function (result) {
         var data = result.ok ? result.data : null;
         if (!data || data.ok !== true) {
-          hostingUnavailable('Hosting availability could not be checked. You can add it from your customer dashboard later.', false);
+          hostingUnavailable(lt ? 'Nepavyko patikrinti hostingo prieinamumo. Hostingą galėsite pridėti vėliau savo kliento paskyroje.' : 'Hosting availability could not be checked. You can add it from your customer dashboard later.', false);
           return;
         }
 
@@ -423,7 +478,7 @@
 
         if (data.purchasable !== true || data.priceIsProposed !== false || !priceLabel || priceLabel.length > 32
           || !(Number.isInteger(maximumAccounts) && maximumAccounts > 0)) {
-          hostingUnavailable('Hosting is not available for purchase yet.', true);
+          hostingUnavailable(lt ? 'Hostingo kol kas įsigyti negalima.' : 'Hosting is not available for purchase yet.', true);
           document.querySelectorAll('[data-hosting-short-price]').forEach(function (node) {
             node.textContent = 'Hosting availability being confirmed';
           });
@@ -441,7 +496,7 @@
 
         hostingMonthlyCents = Math.round(Number(priceLabel.replace(/^\$/, '')) * 100);
         if (!(hostingMonthlyCents > 0) || !Number.isFinite(hostingMonthlyCents)) {
-          hostingUnavailable('Hosting is not available for purchase yet.', true);
+          hostingUnavailable(lt ? 'Hostingo kol kas įsigyti negalima.' : 'Hosting is not available for purchase yet.', true);
           return;
         }
         combinedHostingEnabled = data.combinedCheckoutEnabled === true;
@@ -490,7 +545,7 @@
         });
       })
       .catch(function () {
-        hostingUnavailable('Hosting availability could not be checked. You can add it from your customer dashboard later.', false);
+        hostingUnavailable(lt ? 'Nepavyko patikrinti hostingo prieinamumo. Hostingą galėsite pridėti vėliau savo kliento paskyroje.' : 'Hosting availability could not be checked. You can add it from your customer dashboard later.', false);
       });
   }
 
@@ -506,20 +561,21 @@
 
 // Same-origin support keeps the conversation on the page and avoids third-party cookies.
 (() => {
+  const lt = document.documentElement.lang === 'lt';
   const launcher = document.createElement('button');
   launcher.type = 'button';
   launcher.className = 'support-launch';
-  launcher.setAttribute('aria-label', 'Chat with Wick Hunter Support');
+  launcher.setAttribute('aria-label', lt ? 'Pokalbis su Wick Hunter Support' : 'Chat with Wick Hunter Support');
   launcher.setAttribute('aria-controls', 'website-support');
   launcher.setAttribute('aria-expanded', 'false');
-  launcher.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span>Chat with support</span>';
+  launcher.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span>' + (lt ? 'Pagalba pokalbyje' : 'Chat with support') + '</span>';
   const panel = document.createElement('section');
   panel.id = 'website-support';
   panel.className = 'support-window';
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-labelledby', 'website-support-title');
-  panel.innerHTML = '<header class="support-window-header"><strong id="website-support-title">Wick Hunter Support</strong><button type="button" class="support-window-close" aria-label="Close support"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p class="support-window-loading" role="status">Loading your conversation…</p><iframe title="Wick Hunter Support conversation" hidden></iframe>';
+  panel.innerHTML = '<header class="support-window-header"><strong id="website-support-title">Wick Hunter Support</strong><button type="button" class="support-window-close" aria-label="' + (lt ? 'Uždaryti pagalbos langą' : 'Close support') + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p class="support-window-loading" role="status">' + (lt ? 'Įkeliamas jūsų pokalbis…' : 'Loading your conversation…') + '</p><iframe title="' + (lt ? 'Wick Hunter Support pokalbis' : 'Wick Hunter Support conversation') + '" hidden></iframe>';
   const close = panel.querySelector('.support-window-close');
   const frame = panel.querySelector('iframe');
   const status = panel.querySelector('[role="status"]');
@@ -563,10 +619,10 @@
       status.hidden = true;
       status.textContent = '';
     } catch {
-      status.textContent = 'Support is temporarily unavailable. ';
+      status.textContent = lt ? 'Pagalba laikinai neprieinama. ' : 'Support is temporarily unavailable. ';
       const retry = document.createElement('button');
-      retry.type = 'button'; retry.textContent = 'Try again'; retry.className = 'btn';
-      retry.addEventListener('click', () => { status.textContent = 'Loading your conversation…'; frame.src = '/support/'; });
+      retry.type = 'button'; retry.textContent = lt ? 'Bandyti dar kartą' : 'Try again'; retry.className = 'btn';
+      retry.addEventListener('click', () => { status.textContent = lt ? 'Įkeliamas jūsų pokalbis…' : 'Loading your conversation…'; frame.src = '/support/'; });
       status.appendChild(retry);
     }
   });
