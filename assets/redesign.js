@@ -1,8 +1,8 @@
-const lt = document.documentElement.lang === 'lt';
+const pageIsLithuanian = document.documentElement.lang === 'lt';
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
-menu.addEventListener('click', () => { const expanded = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(expanded)); menu.setAttribute('aria-label', expanded ? (lt ? 'Uždaryti navigaciją' : 'Close navigation') : (lt ? 'Atidaryti navigaciją' : 'Open navigation')); nav.classList.toggle('is-open', expanded); });
-nav.addEventListener('click', (event) => { if (event.target.closest('a')) { menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label',lt ? 'Atidaryti navigaciją' : 'Open navigation'); nav.classList.remove('is-open'); } });
+menu.addEventListener('click', () => { const expanded = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(expanded)); menu.setAttribute('aria-label', expanded ? (pageIsLithuanian ? 'Uždaryti navigaciją' : 'Close navigation') : (pageIsLithuanian ? 'Atidaryti navigaciją' : 'Open navigation')); nav.classList.toggle('is-open', expanded); });
+nav.addEventListener('click', (event) => { if (event.target.closest('a')) { menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label',pageIsLithuanian ? 'Atidaryti navigaciją' : 'Open navigation'); nav.classList.remove('is-open'); } });
 document.addEventListener('keydown', event => { if(event.key === 'Escape' && nav.classList.contains('is-open')) { menu.click(); menu.focus(); } });
 // Lithuanian copy for /lt/ (machine-assisted 2026-12-04, pending native review).
 const botsLt = {
@@ -19,7 +19,7 @@ const botsEn = {
  hedge: ['Give an opposing position its own rules.', 'Hedge Bot can attach to eligible positions and open an opposing position under your configured conditions. Set how the hedge scales and how the positions exit together.', 'You want coordinated management of a main position and a hedge. Both can incur fees and losses, and need enough margin.'],
  manual: ['Your entry. Unleashed’s management tools.', 'Manual Bot brings eligible positions you opened at the exchange into Unleashed for additional-order, take-profit and stop-loss management.', 'You prefer to choose entries yourself and want rule-based management after the position opens.']
 };
-const bots = lt ? botsLt : botsEn;
+const bots = pageIsLithuanian ? botsLt : botsEn;
 function selectBot(key, focus = false) { if (!bots[key]) return; document.querySelectorAll('[data-bot]').forEach(tab => { const selected = tab.dataset.bot === key; tab.setAttribute('aria-selected',String(selected)); tab.tabIndex = selected ? 0 : -1; if(selected && focus) tab.focus(); }); document.querySelector('#bot-panel').setAttribute('aria-labelledby',`tab-${key}`); ['bot-title','bot-description','bot-use'].forEach((id,index) => document.getElementById(id).textContent = bots[key][index]); }
 document.querySelectorAll('[data-bot]').forEach(tab => tab.addEventListener('click', () => selectBot(tab.dataset.bot)));
 document.querySelectorAll('[data-bot-select]').forEach(link => link.addEventListener('click', () => selectBot(link.dataset.botSelect)));
