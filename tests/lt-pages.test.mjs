@@ -12,7 +12,7 @@ const dist = path.join(root, 'dist');
 execFileSync(process.execPath, [path.join(root, 'scripts/build-site.mjs')], { cwd: root, stdio: 'pipe' });
 const source = (rel) => readFileSync(path.join(root, rel), 'utf8');
 const doc = (rel) => new JSDOM(readFileSync(path.join(dist, rel), 'utf8')).window.document;
-const BASE = 'https://wickhunterunleashed.com';
+const BASE = 'https://www.wickhunterunleashed.com';
 const PAGES = [
   { en: 'index.html', lt: 'lt/index.html', enUrl: BASE + '/', ltUrl: BASE + '/lt/' },
   { en: 'partners/index.html', lt: 'lt/partners/index.html', enUrl: BASE + '/partners/', ltUrl: BASE + '/lt/partners/' },
