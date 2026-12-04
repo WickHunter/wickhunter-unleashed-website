@@ -341,7 +341,8 @@
         mode: 'cors', credentials: 'omit',
         body: JSON.stringify({ plan: plan, payment: payment, attemptId: attemptId,
           ...(hosting ? { hosting: true } : {}),
-          ...(incomingReferral ? { referral: incomingReferral } : {}) })
+          ...(incomingReferral ? { referral: incomingReferral } : {}),
+          ...(window.whAttribution ? { attribution: window.whAttribution } : {}) })
       }, timeoutMs);
       if (result.status === 429) retryAfterSeconds = Math.max(result.retryAfterSeconds, Number(result.data && result.data.retryAfterSeconds) || 0);
       if (!result.ok && incomingReferral && result.data?.error === 'Referral discount is not active') {
@@ -355,7 +356,8 @@
           mode: 'cors', credentials: 'omit',
           body: JSON.stringify({ plan: plan, payment: payment,
             ...(hosting ? { hosting: true } : {}),
-            attemptId: submittedAttemptId })
+            attemptId: submittedAttemptId,
+            ...(window.whAttribution ? { attribution: window.whAttribution } : {}) })
         }, timeoutMs);
         if (result.status === 429) retryAfterSeconds = Math.max(result.retryAfterSeconds, Number(result.data && result.data.retryAfterSeconds) || 0);
       }
