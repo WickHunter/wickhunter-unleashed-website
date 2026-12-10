@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 execFileSync(process.execPath, [path.join(root, 'scripts/build-site.mjs')], { cwd: root, stdio: 'pipe' });
 
-const slugs = ['liquidation-bot', 'bybit-trading-bot', 'tradingview-webhook-bot', 'crypto-dca-bot', '3commas-alternative'];
+const slugs = ['liquidation-bot', 'bybit-trading-bot', 'tradingview-webhook-bot', 'crypto-dca-bot', '3commas-alternative', 'crypto-trading-bot-faq'];
 const RISK = 'Trading with leverage can lose more than your deposit. Wick Hunter is trading software, not financial advice.';
 const DISCORD = 'https://discord.gg/5QRznnYX6G';
 const read = (rel) => readFileSync(path.join(dist, rel), 'utf8');
